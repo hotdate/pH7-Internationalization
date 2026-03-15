@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NjangiLove - Cameroon's Viral Dating App</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div class="loading-screen" id="loadingScreen">
+        <div class="cameroon-flag-loader">
+            <div class="flag-stripe green"></div>
+            <div class="flag-stripe red"></div>
+            <div class="flag-stripe yellow"></div>
+            <div class="star">★</div>
+        </div>
+        <h2>NjangiLove</h2>
+        <p>Finding love through community</p>
+    </div>
+
+    <!-- Main App -->
+    <div class="app-container" id="appContainer" style="display: none;">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="logo">
+                <span class="heart-icon">❤️</span>
+                <h1>NjangiLove</h1>
+            </div>
+            <div class="header-actions">
+                <button class="notification-btn"><i class="fas fa-bell"></i></button>
+                <div class="profile-pic-small">
+                    <img src="assets/images/default-avatar.png" alt="Profile" onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><circle cx=%2250%22 cy=%2250%22 r=%2250%22 fill=%22%23FFD700%22/><text x=%2250%22 y=%2255%22 font-size=%2240%22 text-anchor=%22middle%22 fill=%22%23fff%22>👤</text></svg>'">
+                </div>
+            </div>
+        </header>
+
+        <!-- Unique Concept Banner -->
+        <div class="concept-banner">
+            <div class="banner-content">
+                <h3>🤝 Njangi Challenge</h3>
+                <p>Complete community tasks together to unlock matches!</p>
+                <button class="btn-primary" onclick="showNjangiModal()">Join Challenge</button>
+            </div>
+        </div>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Swipe Section -->
+            <section class="swipe-section active" id="swipeSection">
+                <div class="card-stack">
+                    <div class="profile-card" id="profileCard">
+                        <div class="card-image">
+                            <img src="" alt="Profile Photo" id="cardImage">
+                            <div class="location-badge">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <span id="cardLocation">Douala, Cameroon</span>
+                            </div>
+                        </div>
+                        <div class="card-info">
+                            <h2 id="cardName">Amara, 24</h2>
+                            <p class="profession" id="cardProfession">Fashion Designer</p>
+                            <div class="interests" id="cardInterests">
+                                <span class="interest-tag">Music</span>
+                                <span class="interest-tag">Travel</span>
+                                <span class="interest-tag">Cooking</span>
+                            </div>
+                            <p class="bio" id="cardBio">Looking for someone to explore Cameroon with! Love makossa music and traditional cuisine. 🇨🇲</p>
+                            
+                            <!-- Njangi Compatibility Score -->
+                            <div class="njangi-score">
+                                <div class="score-label">Njangi Compatibility</div>
+                                <div class="score-bar">
+                                    <div class="score-fill" style="width: 85%"></div>
+                                </div>
+                                <div class="score-value">85%</div>
+                            </div>
+                        </div>
+                        
+                        <!-- Action Buttons -->
+                        <div class="action-buttons">
+                            <button class="action-btn dislike" onclick="swipe('left')">
+                                <i class="fas fa-times"></i>
+                            </button>
+                            <button class="action-btn super-like" onclick="swipe('super')">
+                                <i class="fas fa-star"></i>
+                            </button>
+                            <button class="action-btn like" onclick="swipe('right')">
+                                <i class="fas fa-heart"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Njangi Challenges Section -->
+            <section class="njangi-section" id="njangiSection" style="display: none;">
+                <h2>Community Challenges</h2>
+                <div class="challenges-grid">
+                    <div class="challenge-card">
+                        <div class="challenge-icon">🌍</div>
+                        <h3>Clean Douala</h3>
+                        <p>Join a community cleanup event</p>
+                        <div class="participants">
+                            <span>👥 234 participants</span>
+                        </div>
+                        <button class="btn-secondary">Join Now</button>
+                    </div>
+                    <div class="challenge-card">
+                        <div class="challenge-icon">📚</div>
+                        <h3>Teach Kids</h3>
+                        <p>Volunteer teaching session</p>
+                        <div class="participants">
+                            <span>👥 156 participants</span>
+                        </div>
+                        <button class="btn-secondary">Join Now</button>
+                    </div>
+                    <div class="challenge-card">
+                        <div class="challenge-icon">🎨</div>
+                        <h3>Art Festival</h3>
+                        <p>Cameroon cultural celebration</p>
+                        <div class="participants">
+                            <span>👥 412 participants</span>
+                        </div>
+                        <button class="btn-secondary">Join Now</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Matches Section -->
+            <section class="matches-section" id="matchesSection" style="display: none;">
+                <h2>Your Matches</h2>
+                <div class="matches-grid">
+                    <div class="match-item">
+                        <img src="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><circle cx=%2250%22 cy=%2250%22 r=%2250%22 fill=%22%23FF6B6B%22/><text x=%2250%22 y=%2255%22 font-size=%2240%22 text-anchor=%22middle%22 fill=%22%23fff%22>A</text></svg>" alt="Match">
+                        <div class="match-info">
+                            <h4>Amara</h4>
+                            <p>Completed 3 challenges together!</p>
+                        </div>
+                        <button class="message-btn"><i class="fas fa-comment"></i></button>
+                    </div>
+                    <div class="match-item">
+                        <img src="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><circle cx=%2250%22 cy=%2250%22 r=%2250%22 fill=%22%234ECDC4%22/><text x=%2250%22 y=%2255%22 font-size=%2240%22 text-anchor=%22middle%22 fill=%22%23fff%22>J</text></svg>" alt="Match">
+                        <div class="match-info">
+                            <h4>Jean</h4>
+                            <p>Compatible interests!</p>
+                        </div>
+                        <button class="message-btn"><i class="fas fa-comment"></i></button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Profile Section -->
+            <section class="profile-section" id="profileSection" style="display: none;">
+                <div class="profile-header">
+                    <div class="profile-avatar-large">
+                        <img src="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><circle cx=%2250%22 cy=%2250%22 r=%2250%22 fill=%22%23FFD700%22/><text x=%2250%22 y=%2255%22 font-size=%2240%22 text-anchor=%22middle%22 fill=%22%23fff%22>👤</text></svg>" alt="Your Profile">
+                    </div>
+                    <h2>Welcome Back!</h2>
+                    <p class="location">Yaoundé, Cameroon</p>
+                </div>
+                
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-number">12</div>
+                        <div class="stat-label">Matches</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">5</div>
+                        <div class="stat-label">Challenges</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">89%</div>
+                        <div class="stat-label">Community Score</div>
+                    </div>
+                </div>
+
+                <div class="profile-menu">
+                    <div class="menu-item">
+                        <i class="fas fa-user-edit"></i>
+                        <span>Edit Profile</span>
+                    </div>
+                    <div class="menu-item">
+                        <i class="fas fa-heart"></i>
+                        <span>Likes Received</span>
+                    </div>
+                    <div class="menu-item">
+                        <i class="fas fa-cog"></i>
+                        <span>Settings</span>
+                    </div>
+                    <div class="menu-item">
+                        <i class="fas fa-shield-alt"></i>
+                        <span>Safety Center</span>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Bottom Navigation -->
+        <nav class="bottom-nav">
+            <button class="nav-item active" onclick="switchTab('swipe')">
+                <i class="fas fa-fire"></i>
+                <span>Discover</span>
+            </button>
+            <button class="nav-item" onclick="switchTab('njangi')">
+                <i class="fas fa-users"></i>
+                <span>Njangi</span>
+            </button>
+            <button class="nav-item" onclick="switchTab('matches')">
+                <i class="fas fa-comments"></i>
+                <span>Matches</span>
+            </button>
+            <button class="nav-item" onclick="switchTab('profile')">
+                <i class="fas fa-user"></i>
+                <span>Profile</span>
+            </button>
+        </nav>
+    </div>
+
+    <!-- Njangi Modal -->
+    <div class="modal" id="njangiModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>🤝 Njangi Challenge</h3>
+                <button class="close-modal" onclick="closeNjangiModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p><strong>How it works:</strong></p>
+                <ol>
+                    <li>Choose a community challenge</li>
+                    <li>Get matched with someone who chose the same challenge</li>
+                    <li>Complete the challenge together</li>
+                    <li>Unlock special connection features!</li>
+                </ol>
+                <div class="viral-badge">
+                    <i class="fas fa-virus"></i>
+                    <span>Viral Concept: Date through doing good!</span>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-primary" onclick="closeNjangiModal()">Got It!</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="assets/js/app.js"></script>
+</body>
+</html>
