@@ -1,19 +1,78 @@
-# PHPStorm IDE folder
-.idea
+```
+# Dependencies
+node_modules/
 
-## OS ##
+# Build artifacts
+dist/
+build/
 
-# Linux
-*~
+# Logs
+*.log
+
+# Environment
+.env
+.env.local
+.env.*
+
+# Editors
+.vscode/
+.idea/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Compression
+*.zip
+*.gz
+*.tar
+*.tgz
+*.bz2
+*.xz
+*.7z
+*.rar
+*.zst
+*.lz4
+*.lzh
+*.cab
+*.arj
+*.rpm
+*.deb
+*.Z
+*.lz
+*.lzo
+*.tar.gz
+*.tar.bz2
+*.tar.xz
+*.tar.zst
+
+# Coverage
+coverage/
+htmlcov/
+.coverage
+
+# Gradle
+.gradle/
+target/
+
+# MyPy
+.mypy_cache/
+
+# Pytest
+.pytest_cache/
+
+# Temporary files
+*.tmp
 *.swp
-# KDE
-.directory
+*.swo
 
-# Windows
-ehthumbs.db
-Icon?
+# System files
+.DS_Store
 Thumbs.db
 
-# Mac OS
-.DS_Store*
-._*
+# Virtual environments
+.venv/
+venv/
+```
